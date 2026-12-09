@@ -1,0 +1,55 @@
+<idea-plugin>
+    <id>api-my-ide</id>
+    <name>API My IDE</name>
+
+    <vendor url="https://github.com/StartUsxP">StartUsxP</vendor>
+
+    <description>
+        <![CDATA[
+        <h2>Expose your IDE to HTTP</h2>
+        <p>API My IDE starts a local HTTP server on <b>http://localhost:19501/</b>
+        and lets you bind endpoints to IDE actions, shell commands, application
+        launches, or raw bat/sh scripts. Trigger them from any HTTP client.</p>
+        <h3>Features:</h3>
+        <ul>
+        <li>Dynamic endpoint list with add / delete</li>
+        <li>Edit each endpoint: method, action type, target, response</li>
+        <li>Test requests via form <i>or</i> raw HTTP editor</li>
+        <li>Change the port from inside the tool window</li>
+        </ul>
+        ]]>
+    </description>
+
+    <change-notes>
+        <![CDATA[
+        <h3>2.0.0</h3>
+        <ul>
+        <li>Rebranded as <b>API My IDE</b></li>
+        <li>Local HTTP server (default port 19501)</li>
+        <li>Endpoints bound to: Runtime exec / Application / IDE action / bat-sh script</li>
+        <li>Raw and form-based request testers</li>
+        </ul>
+        ]]>
+    </change-notes>
+
+    <idea-version since-build="241" until-build="243.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup
+                id="API My IDE"
+                displayType="BALLOON"
+                isLogByDefault="false"/>
+
+        <postStartupActivity
+                implementation="api.my.ide.ApiIdeStartupActivity"/>
+
+        <toolWindow
+                id="API My IDE"
+                anchor="right"
+                icon="AllIcons.Toolwindows.ToolWindowServices"
+                factoryClass="api.my.ide.ApiIdeToolWindowFactory"/>
+    </extensions>
+</idea-plugin>
